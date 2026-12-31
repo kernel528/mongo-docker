@@ -22,7 +22,7 @@ steps:
         - linux/amd64
       repo: kernel528/mongodb-community-server
       tags:
-        - '9.0.4-pr-${DRONE_PULL_REQUEST}-amd64'
+        - '9.0.9-pr-${DRONE_PULL_REQUEST}-amd64'
       dry_run: true
 
   - name: mongodb-image-build-amd64-release
@@ -41,11 +41,11 @@ steps:
         - linux/amd64
       repo: kernel528/mongodb-community-server
       tags:
-        - '9.0.4'
-        - '9.0.4-drone-build-${DRONE_BUILD_NUMBER}-amd64'
+        - '9.0.9'
+        - '9.0.9-drone-build-${DRONE_BUILD_NUMBER}-amd64'
 
   - name: version-mongodb-amd64-test
-    image: kernel528/mongodb-community-server:9.0.4-ubuntu2204-amd64
+    image: kernel528/mongodb-community-server:9.0.9-ubuntu2204-amd64
     when:
       branch:
         - '9'
@@ -61,7 +61,7 @@ steps:
       - 'mongod --shutdown --dbpath /tmp/mongo-data'
 
   - name: version-mongo-seed-smoke-test
-    image: kernel528/mongodb-community-server:9.0.4-ubuntu2204-amd64
+    image: kernel528/mongodb-community-server:9.0.9-ubuntu2204-amd64
     when:
       branch:
         - '9'
