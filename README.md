@@ -19,7 +19,7 @@ project-root/
 ### Workflow: Mirror Upstream Image
 1) Pull the latest upstream image and retag it for Docker Hub:
 ```bash
-VERSION=9.0.4
+VERSION=9.0.9
 
 docker image pull mongodb/mongodb-community-server:${VERSION}-ubuntu2204 --platform linux/amd64
 docker image tag mongodb/mongodb-community-server:${VERSION}-ubuntu2204 \
@@ -28,7 +28,10 @@ docker image inspect mongodb/mongodb-community-server:${VERSION}-ubuntu2204 \
   --format '{{index .RepoDigests 0}}'
 docker image push kernel528/mongodb-community-server:${VERSION}-ubuntu2204-amd64
 ```
-For this refresh, the upstream image digest is `sha256:dfbdcffe2186ec2809473b833278f0663dd9a70d42d2e1b332be4bed870dd40c`.
+For this refresh, the upstream `linux/amd64` manifest and mirrored image digest
+are `sha256:619e4e119922ea2571847c02696979a30410f252ea082bcf864600e8c5e74be8`.
+MongoDB 9.0.9 includes security and reliability fixes; review its release notes
+and verify backups before updating a persistent deployment.
 2) Update `Dockerfile` to reference the new `kernel528/mongodb-community-server` tag.
 3) Review `mongo-seed/Dockerfile` at the same time. Keep it on the same mirrored MongoDB base unless an intentional compatibility reason for a different version is documented.
 4) Update `.drone.yml` tags as needed. PRs targeting `9` perform a dry-run build plus ping/CRUD and seed-import smoke tests against the mirrored base image, pushes to `main` publish and test `latest`, and Git tags publish the exact `${DRONE_TAG}` release. The upstream mirror push remains manual, so keep the Dockerfile and CI test tags aligned with that mirrored base image.

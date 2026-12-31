@@ -1,4 +1,4 @@
-FROM kernel528/mongodb-community-server:9.0.4-ubuntu2204-amd64
+FROM kernel528/mongodb-community-server:9.0.9-ubuntu2204-amd64
 LABEL authors="kernel528@gmail.com"
 
 # Copy custom initialization scripts
